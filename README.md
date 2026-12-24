@@ -1,6 +1,6 @@
 # Family Calendar
 
-Private-by-invitation French reservation calendar for January 18–February 14, 2027.
+Private-by-invitation French reservation calendar for February 1–28, 2027.
 
 ## Deployment
 
@@ -17,7 +17,7 @@ The deployed database and function are already configured. Neither invitation to
 - Only the Edge Function's service role can execute the reservation RPC.
 - Two slots per date are enforced by a unique constraint and transactional locking.
 - Both invitation tokens (64-character legacy hexadecimal and 22-character Base64URL) are stored as SHA-256 hashes. Invited family members can cancel any reservation without a personal code.
-- Both invitations expire at midnight Toronto time after February 14, 2027.
+- Both invitations expire at midnight Toronto time after February 28, 2027.
 - No account is required. Anyone who obtains the invitation link can use it; share only with the intended group.
 - A shared rate limit applies to authorized API requests. It does not prevent all infrastructure-level abuse.
 
