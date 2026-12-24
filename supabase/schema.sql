@@ -9,7 +9,7 @@ create table family_private.invitation (
 );
 create table family_private.reservation (
   id uuid primary key default gen_random_uuid(),
-  day date not null check(day between date '2027-01-18' and date '2027-02-14'),
+  day date not null check(day between date '2027-02-01' and date '2027-02-28'),
   slot smallint not null check(slot in (1,2)),
   name text not null check(char_length(btrim(name)) between 1 and 80),
   arrival integer not null check(arrival between 480 and 1260 and arrival % 30 = 0),
@@ -46,12 +46,12 @@ begin
       v_arr := (p_payload->>'arrival')::integer;
       v_dep := (p_payload->>'departure')::integer;
     exception when others then return jsonb_build_object('error','invalid_input','status',400); end;
-    if v_day is null or v_day not between date '2027-01-18' and date '2027-02-14'
+    if v_day is null or v_day not between date '2027-02-01' and date '2027-02-28'
       or v_name is null or char_length(v_name) not between 1 and 80
       or v_arr is null or v_dep is null or v_arr not between 480 and 1260 or v_dep not between 480 and 1260
       or v_arr % 30 <> 0 or v_dep % 30 <> 0 or v_dep <= v_arr
     then return jsonb_build_object('error','invalid_input','status',400); end if;
-    perform pg_advisory_xact_lock(947213, v_day - date '2027-01-18');
+    perform pg_advisory_xact_lock(947213, v_day - date '2027-02-01');
     select s into v_slot from (values (1),(2)) as slots(s)
       where not exists(select 1 from family_private.reservation r where r.day=v_day and r.slot=s) order by s limit 1;
     if v_slot is null then return jsonb_build_object('error','full','status',409); end if;
